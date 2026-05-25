@@ -168,21 +168,25 @@ public class PartII {
           
           while(true) {
               System.out.println("ENTER USERNAME TO LOGIN: ");
-              loginUser=scanner.next();
+              loginUser=scanner.nextLine();
               System.out.println("ENTER PASSWORD TO LOGIN: ");
               loginPass= scanner.next();
               
               if (loginUser(loginUser,loginPass,userName,password)){
                   System.out.println("WELCOME " + name  +  surname + " IT IS GREATE TO SEE YOU AGAIN.");
-                  break;
+                  
+
+              Message.main(args);              
+                
+                break;
+                  
               }else{
                   System.out.println("USERNAME OR PASSWORD IS INCORRECT, PLEASE TRY AGAIN!!!");
               }
           }
 
-
-              }
-          }
+        }  
+}
         
       
      

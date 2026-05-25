@@ -1,10 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.mycompany.partii.PartIITest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.014 s <<< FAILURE! -- in com.mycompany.partii.PartIITest
-com.mycompany.partii.PartIITest -- Time elapsed: 0.014 s <<< ERROR!
-org.junit.platform.commons.JUnitException: @AfterAll method 'public void com.mycompany.partii.PartIITest.checkPasswordComplexity()' must be static unless the test class is annotated with @TestInstance(Lifecycle.PER_CLASS).
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1118)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.131 s -- in com.mycompany.partii.PartIITest
