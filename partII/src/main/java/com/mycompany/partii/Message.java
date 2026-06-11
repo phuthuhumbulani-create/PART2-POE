@@ -37,9 +37,111 @@ public class Message {
 static String[] messages = new String[100];
 static int totalMessages = 0;
 
+static String[] sentMessages = new String[100];
+static String[] disregardedMessages = new String[100];
+static String[] storedMessages = new String[100];
+static String[] messageHashes = new String[100];
+static String[] messageIDs = new String[100];
+static String[] recipients = new String[100];
+
+static int disregardedCount = 0;
+static int storedCount = 0;
+
 public static int returnTotalMessages(){
     return totalMessages;
 }
+public static void displayStoredMessages() {
+
+    for(int i = 0; i < storedCount; i++) {
+
+        System.out.println("Recipient: " + recipients[i]);
+        System.out.println("Message: " + storedMessages[i]);
+    }
+}
+public static void displayLongestMessage() {
+
+    if(storedCount == 0) {
+        System.out.println("No stored messages.");
+        return;
+    }
+
+    String longest = storedMessages[0];
+
+    for(int i = 1; i < storedCount; i++) {
+
+        if(storedMessages[i].length() > longest.length()) {
+            longest = storedMessages[i];
+        }
+    }
+
+    System.out.println("Longest Message: " + longest);
+}
+public static void searchByMessageID(String id) {
+
+    for(int i = 0; i < storedCount; i++) {
+
+        if(messageIDs[i].equals(id)) {
+
+            System.out.println("Recipient: " + recipients[i]);
+            System.out.println("Message: " + storedMessages[i]);
+            return;
+        }
+    }
+
+    System.out.println("Message ID not found.");
+}
+public static void searchByRecipient(String recipient) {
+
+    boolean found = false;
+
+    for(int i = 0; i < storedCount; i++) {
+
+        if(recipients[i].equals(recipient)) {
+
+            System.out.println(storedMessages[i]);
+            found = true;
+        }
+    }
+
+    if(!found) {
+        System.out.println("No messages found.");
+    }
+}
+public static void deleteByHash(String hash) {
+
+    for(int i = 0; i < storedCount; i++) {
+
+        if(messageHashes[i].equals(hash)) {
+
+            for(int j = i; j < storedCount - 1; j++) {
+
+                storedMessages[j] = storedMessages[j + 1];
+                recipients[j] = recipients[j + 1];
+                messageIDs[j] = messageIDs[j + 1];
+                messageHashes[j] = messageHashes[j + 1];
+            }
+
+            storedCount--;
+
+            System.out.println("Message deleted.");
+            return;
+        }
+    }
+
+    System.out.println("Hash not found.");
+}
+public static void displayReport() {
+
+    for(int i = 0; i < storedCount; i++) {
+
+        System.out.println("Message ID: " + messageIDs[i]);
+        System.out.println("Hash: " + messageHashes[i]);
+        System.out.println("Recipient: " + recipients[i]);
+        System.out.println("Message: " + storedMessages[i]);
+        System.out.println("-------------------");
+    }
+}
+
       
     
 
@@ -56,6 +158,7 @@ public static int returnTotalMessages(){
       System.out.println("(1)ENTER MESSAGE ");
       System.out.println("(2)CHECK RECENT MESSAGE ");
       System.out.println("(3)EXIT THE PROGRAM ");
+      System.out.println("(4)STORED MESSAGES ");
       
       int num= scanner.nextInt();
       String message;
@@ -103,6 +206,10 @@ if(option == 1){
             messageID,
             message,
             totalMessages);
+          sentMessages[totalMessages] = message;
+          messageHashes[totalMessages] = hash;
+          messageIDs[totalMessages] = messageID;
+          recipients[totalMessages] = recipient;
 
     messages[totalMessages] = message;
     totalMessages++;
@@ -114,12 +221,25 @@ if(option == 1){
 }
 else if(option == 2){
 
-    System.out.println("Press 0 to delete the message");
+    disregardedMessages[disregardedCount] = message;
+disregardedCount++;
+
+System.out.println("Press 0 to delete the message");
 
 }
 else if(option == 3){
 
-    System.out.println("Message successfully stored");
+    storedMessages[storedCount] = message;
+messageIDs[storedCount] = messageID;
+messageHashes[storedCount] = createMessageHash(
+        messageID,
+        message,
+        storedCount + 1);
+recipients[storedCount] = recipient;
+
+storedCount++;
+
+System.out.println("Message successfully stored");
 
 }
 else{
@@ -132,25 +252,100 @@ else{
            
       } else{
           if(num==2){
-              System.out.println("COMING SOON!!");
-              break;
+
+               System.out.println("COMING SOON!!");
 
           }else{
+
               if(num==3){
-                  System.out.println("THANK YOU FOR USING HABIB SYSTEM AND GOODBYE");
-                  break;
-                  
-              }
-          }
+
+                System.out.println("THANK YOU FOR USING HABIB SYSTEM AND GOODBYE");
+                break;
+
+             }else{
+            //PART 3
+                 if(num==4){
+
+                    System.out.println("===== STORED MESSAGES =====");
+                    System.out.println("1. Display Stored Messages");
+                    System.out.println("2. Display Longest Stored Message");
+                    System.out.println("3. Search Message ID");
+                    System.out.println("4. Search Recipient");
+                    System.out.println("5. Delete Message Using Hash");
+                    System.out.println("6. Full Report");
+                    System.out.println("7. Back");
+
+                int choice = scanner.nextInt();
+                scanner.nextLine();
+
+                if(choice==1){
+
+                    displayStoredMessages();
+
+                }else{
+
+                    if(choice==2){
+
+                        displayLongestMessage();
+
+                    }else{
+
+                        if(choice==3){
+
+                            System.out.println("Enter Message ID:");
+                            String id = scanner.nextLine();
+
+                            searchByMessageID(id);
+
+                        }else{
+
+                            if(choice==4){
+
+                                System.out.println("Enter Recipient:");
+                                String recipient = scanner.nextLine();
+
+                                searchByRecipient(recipient);
+
+                            }else{
+
+                                if(choice==5){
+
+                                    System.out.println("Enter Hash:");
+                                    String hash = scanner.nextLine();
+
+                                    deleteByHash(hash);
+
+                                }else{
+
+                                    if(choice==6){
+
+                                        displayReport();
+
+                                    }else{
+
+                                        if(choice==7){
+
+                                            continue;
+
+                                        }else{
+
+                                            System.out.println("Invalid option");
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
+    }
+      }
+      }
+     }
+}
       
-    }
-    }  
-        
-
-
-    }
-    
         
       
 
